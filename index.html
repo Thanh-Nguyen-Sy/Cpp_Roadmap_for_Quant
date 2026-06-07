@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>C++ Quant Dev Roadmap Checklist — Modern</title>
+  <style>
+
+:root {
+  --bg:#f7f9fd; --bg2:#eaf3ff; --panel:rgba(255,255,255,.88); --panel-2:#eef6ff;
+  --text:#172033; --muted:#667085; --accent:#2563eb; --accent-2:#06b6d4; --border:#d8e2f2;
+  --danger:#dc2626; --mark:#fde68a; --shadow:rgba(31,41,55,.10); --ok:#16a34a;
+}
+body.dark {
+  --bg:#0b1220; --bg2:#101b2f; --panel:rgba(15,23,42,.84); --panel-2:#17243a;
+  --text:#e9eef8; --muted:#9aa7bd; --accent:#60a5fa; --accent-2:#22d3ee; --border:#2b3a55;
+  --danger:#f87171; --mark:#facc15; --shadow:rgba(0,0,0,.34); --ok:#22c55e;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:radial-gradient(circle at 12% 0%, rgba(37,99,235,.16), transparent 34rem),
+             radial-gradient(circle at 92% 8%, rgba(6,182,212,.16), transparent 30rem),
+             linear-gradient(180deg,var(--bg2),var(--bg) 46%,var(--bg));
+  color:var(--text); line-height:1.55;
+}
+header {
+  position:sticky; top:0; z-index:10; background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.66));
+  backdrop-filter:blur(18px); border-bottom:1px solid var(--border); padding:22px;
+  box-shadow:0 12px 32px var(--shadow);
+}
+body.dark header { background:linear-gradient(180deg,rgba(10,18,32,.96),rgba(10,18,32,.72)); }
+h1 { margin:0 0 7px; font-size:clamp(26px,3.4vw,46px); letter-spacing:-.045em; line-height:1.05;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.subtitle { color:var(--muted); font-size:.96rem; margin-bottom:15px; max-width:980px; }
+.toolbar { display:grid; grid-template-columns:minmax(260px,1fr) 130px 86px auto auto auto auto; gap:10px; align-items:center; }
+input[type="search"], select {
+  width:100%; border:1px solid var(--border); background:var(--panel); color:var(--text);
+  padding:12px 13px; border-radius:15px; outline:none; font-size:.95rem; box-shadow:0 8px 24px var(--shadow); font-weight:650;
+}
+input[type="search"]:focus, select:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(37,99,235,.12),0 8px 24px var(--shadow); }
+button {
+  border:1px solid var(--border); background:var(--panel); color:var(--text); padding:11px 13px; border-radius:14px;
+  cursor:pointer; font-weight:800; white-space:nowrap; box-shadow:0 8px 24px var(--shadow); transition:.16s ease;
+}
+button:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-1px); }
+.theme-toggle { width:86px; height:44px; padding:0; border-radius:999px; display:grid; place-items:center; }
+.theme-track { width:72px; height:34px; border-radius:999px; position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 8px;
+  background:linear-gradient(90deg,#dbeafe,#fef3c7); border:1px solid rgba(148,163,184,.36); }
+body.dark .theme-track { background:linear-gradient(90deg,#172554,#111827); }
+.theme-icon { font-size:15px; z-index:2; }
+.theme-thumb { position:absolute; top:3px; left:4px; width:28px; height:28px; border-radius:50%; background:#fff; box-shadow:0 4px 14px rgba(15,23,42,.24); transition:.22s ease; z-index:1; }
+body.dark .theme-thumb { transform:translateX(36px); background:#0f172a; }
+main { max-width:1240px; margin:0 auto; padding:22px; }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+.stat { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:15px; box-shadow:0 14px 34px var(--shadow); backdrop-filter:blur(16px); }
+.stat .num { font-size:1.55rem; font-weight:900; color:var(--accent); letter-spacing:-.03em; }
+.stat .label { color:var(--muted); font-size:.86rem; font-weight:760; }
+.progress-wrap { background:rgba(148,163,184,.18); border:1px solid var(--border); border-radius:999px; overflow:hidden; height:14px; margin-bottom:22px; }
+.progress-bar { height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--ok)); transition:width .2s ease; }
+.tree { display:flex; flex-direction:column; gap:13px; }
+details { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:8px 10px; box-shadow:0 12px 30px var(--shadow); backdrop-filter:blur(16px); }
+details details { margin:8px 0 8px 18px; background:rgba(255,255,255,.42); border-radius:14px; box-shadow:none; }
+body.dark details details { background:rgba(15,23,42,.38); }
+summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:9px; padding:9px; font-weight:850; }
+summary::-webkit-details-marker { display:none; }
+summary::before { content:"▸"; color:var(--accent); font-size:.95rem; transition:transform .15s ease; }
+details[open]>summary::before { transform:rotate(90deg); }
+.module-title { flex:1; }
+.goal { color:var(--muted); font-size:.9rem; margin:0 0 8px 36px; }
+ul { margin:6px 0 10px 36px; padding:0; list-style:none; }
+li { margin:6px 0; display:flex; gap:8px; align-items:flex-start; }
+input[type="checkbox"] { margin-top:5px; accent-color:var(--ok); transform:scale(1.05); }
+.item-text { flex:1; }
+li.done .item-text { color:var(--ok); text-decoration:line-through; text-decoration-thickness:1.5px; }
+.tag { font-size:.72rem; color:var(--muted); border:1px solid var(--border); padding:2px 7px; border-radius:999px; margin-left:auto; white-space:nowrap; background:var(--panel-2); }
+mark { background:var(--mark); color:#111827; border-radius:3px; padding:0 2px; }
+.hidden { display:none!important; }
+.note { margin:18px 0 0; color:var(--muted); font-size:.9rem; }
+.footer { color:var(--muted); text-align:center; padding:28px 0 12px; font-size:.86rem; }
+@media (max-width:920px) { .toolbar{grid-template-columns:1fr 1fr 1fr;} .toolbar input{grid-column:1/-1;} .stats{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:560px) { main{padding:14px;} header{padding:14px;} .toolbar{grid-template-columns:1fr;} .stats{grid-template-columns:1fr;} details details{margin-left:8px;} ul{margin-left:18px;} button,select{width:100%;} }
+
+</style>
+</head>
+<body>
+  <header>
+    <h1>C++ Quant Dev Roadmap Checklist</h1>
+    <div class="subtitle">
+      Cây kỹ năng từ nền tảng đến nâng cao: C++, clean code, GoogleTest, numerical computing, performance, concurrency và quant projects.
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Tìm kiếm: pointer, CMake, Monte Carlo, order book, GoogleTest..." />
+      <select id="languageSelect" title="Ngôn ngữ giao diện">
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文 内容/UI</option>
+      </select>
+      <button id="themeToggle" class="theme-toggle" title="Light/Dark" aria-label="Toggle light/dark" type="button">
+        <span class="theme-track"><span class="theme-icon">☀️</span><span class="theme-icon">🌙</span><span class="theme-thumb"></span></span>
+      </button>
+      <button id="expandAll">Mở tất cả</button>
+      <button id="collapseAll">Thu gọn</button>
+      <button id="checkVisible">Tick mục đang thấy</button>
+      <button id="reset">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><div class="num" id="totalCount">0</div><div class="label">Tổng checklist</div></div>
+      <div class="stat"><div class="num" id="doneCount">0</div><div class="label">Đã hoàn thành</div></div>
+      <div class="stat"><div class="num" id="percentDone">0%</div><div class="label">Tiến độ</div></div>
+      <div class="stat"><div class="num" id="visibleCount">0</div><div class="label">Đang hiển thị</div></div>
+    </section>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <section id="tree" class="tree"></section>
+    <p class="note">
+      Mẹo: trạng thái checklist được lưu trong trình duyệt của bạn bằng localStorage. Bạn có thể tìm kiếm theo tiếng Việt hoặc thuật ngữ chuyên môn như <b>RAII</b>, <b>span</b>, <b>Monte Carlo</b>, <b>ThreadSanitizer</b>.
+    </p>
+    <div class="footer">Designed for learning C++ toward Quant Dev.</div>
+  </main>
+
+<script>
+const roadmap = [{"title": "0. Tư duy nền tảng", "goal": "Xây gốc tư duy đúng trước khi học cú pháp và kỹ thuật.", "children": [{"title": "0.1 C++ mindset", "children": ["C++ không phải là Python nhanh hơn", "Hiểu chi phí của object, copy, allocation, indirection", "Correctness trước performance", "Không học trick trước khi hiểu bản chất", "Biết rằng C++ cho phép sai rất nguy hiểm nếu thiếu kỷ luật"]}, {"title": "0.2 Quant dev mindset", "children": ["Code phải đúng về toán", "Code phải đúng với dữ liệu bẩn ngoài đời", "Một lỗi nhỏ có thể làm sai PnL, risk hoặc order", "Tư duy dữ liệu thời gian: timestamp, ordering, missing data", "Tư duy hệ thống: reliability, latency, observability"]}, {"title": "0.3 Clean code mindset", "children": ["Tên rõ nghĩa", "Hàm nhỏ", "Một hàm làm một việc", "Tách logic tính toán khỏi I/O", "Không giấu state quan trọng", "Code phải đọc được sau nhiều tháng"]}, {"title": "0.4 Testing mindset", "children": ["Không tin code chỉ vì compile được", "Không test bằng mắt", "Test normal case", "Test edge case", "Test invalid input", "Test numerical tolerance"]}, {"title": "0.5 Performance mindset", "children": ["Đo trước khi tối ưu", "Debug build không dùng để đo tốc độ", "Big-O chưa đủ, cần hiểu memory/cache", "Tối ưu phải có benchmark", "Không làm code khó hiểu chỉ để trông có vẻ nhanh"]}]}, {"title": "1. Môi trường, compiler và project nhập môn", "goal": "Biết thiết lập môi trường C++ nghiêm túc, build được project nhỏ, chạy test được.", "children": [{"title": "1.1 Cài đặt môi trường", "children": ["Cài compiler: GCC, Clang hoặc MSVC", "Biết kiểm tra phiên bản compiler", "Cài IDE/editor: VS Code, CLion hoặc Visual Studio", "Cài CMake", "Cài Git", "Biết phân biệt Debug build và Release build"]}, {"title": "1.2 Command line vừa đủ", "children": ["Biết terminal/shell là gì", "Di chuyển thư mục với cd", "Xem thư mục hiện tại với pwd", "Liệt kê file với ls hoặc dir", "Tạo thư mục với mkdir", "Xóa file/thư mục một cách an toàn", "Chạy executable từ terminal", "Truyền command-line arguments", "Hiểu relative path và absolute path", "Biết đọc lỗi cơ bản từ terminal output"]}, {"title": "1.3 Compiler cơ bản", "children": ["Biên dịch một file .cpp thủ công", "Hiểu compile step", "Hiểu link step ở mức nhập môn", "Biết include path là gì", "Biết library path là gì", "Biết bật warning cơ bản", "Hiểu lỗi compile khác lỗi runtime"]}, {"title": "1.4 Cấu trúc project nhỏ", "children": ["Tạo thư mục include/", "Tạo thư mục src/", "Tạo thư mục tests/", "Tạo thư mục examples/", "Tách code khỏi main.cpp", "Biết file header .hpp và source .cpp", "Biết viết README tối thiểu"]}, {"title": "1.5 CMake cơ bản", "children": ["Tạo CMakeLists.txt", "Dùng cmake -S . -B build", "Dùng cmake --build build", "add_executable", "add_library", "target_include_directories", "target_link_libraries", "Tạo test target cơ bản"]}, {"title": "1.6 GoogleTest setup", "children": ["Thêm GoogleTest bằng FetchContent hoặc package manager", "Tạo executable cho tests", "Link test với gtest_main", "Chạy test bằng executable", "Chạy test qua CTest", "Biết test fail nghĩa là gì"]}, {"title": "1.7 Format và Git nhập môn", "children": ["Dùng clang-format cơ bản", "Tạo .gitignore cho C++", "git init", "git add", "git commit", "Commit nhỏ và có ý nghĩa", "Không commit thư mục build/"]}]}, {"title": "2. C++ căn bản", "goal": "Nắm cú pháp cốt lõi đủ để viết hàm nhỏ, chương trình nhỏ và test nhỏ.", "children": [{"title": "2.1 Chương trình C++ đầu tiên", "children": ["main function", "#include", "std::cout", "return code", "namespace std là gì", "Vì sao không nên dùng using namespace std trong header"]}, {"title": "2.2 Biến và kiểu dữ liệu", "children": ["int", "long long", "double", "bool", "char", "std::string", "auto", "const", "Kiểu dữ liệu và kích thước bộ nhớ"]}, {"title": "2.3 Khởi tạo biến", "children": ["Copy initialization", "Direct initialization", "Brace initialization", "Default initialization", "Narrowing conversion", "Ưu tiên khởi tạo rõ ràng"]}, {"title": "2.4 Toán tử", "children": ["Toán tử số học", "Toán tử so sánh", "Toán tử logic", "Integer division", "Modulo", "Pre-increment và post-increment", "Floating-point operations"]}, {"title": "2.5 Điều kiện", "children": ["if", "else", "else if", "switch", "Guard clause", "Tránh nested if quá sâu", "Điều kiện rõ nghĩa trong quant calculation"]}, {"title": "2.6 Vòng lặp", "children": ["for loop", "while loop", "range-based for", "break", "continue", "Loop invariant", "Tránh off-by-one error"]}, {"title": "2.7 Hàm", "children": ["Function declaration", "Function definition", "Parameter", "Return value", "Pass by value", "Function overloading", "Default argument", "Không viết hàm quá dài"]}, {"title": "2.8 Namespace", "children": ["Tạo namespace riêng cho project", "Nested namespace", "Namespace trong header", "Tránh global namespace pollution", "Ví dụ namespace mq cho mini quant"]}, {"title": "2.9 Header/source", "children": ["Declaration vs definition", ".hpp", ".cpp", "#pragma once", "Include guard", "Include đúng thứ cần dùng", "Không nhét implementation lớn vào header khi chưa cần"]}]}, {"title": "3. Mảng, chuỗi và container tuyến tính", "goal": "Làm chủ dữ liệu tuyến tính, nền tảng cho time series, price arrays và numerical computation.", "children": [{"title": "3.1 C-style array", "children": ["Khai báo int arr[10]", "Indexing", "Out-of-bounds nguy hiểm", "Array decay to pointer", "Không biết size khi truyền vào hàm", "Hiểu để đọc legacy code, không lạm dụng"]}, {"title": "3.2 std::array", "children": ["Fixed-size array", "Size biết tại compile-time", "Truy cập bằng operator[]", "Truy cập an toàn hơn bằng at()", "Dùng cho vector nhỏ/fixed dimension", "Iteration với range-based for"]}, {"title": "3.3 std::vector", "children": ["Dynamic array", "size", "capacity", "push_back", "emplace_back", "reserve", "resize", "Contiguous memory", "Iterator invalidation cơ bản", "Container quan trọng nhất cho quant data"]}, {"title": "3.4 std::string", "children": ["Tạo string", "Nối string", "So sánh string", "Truy cập ký tự", "getline", "Chuyển đổi string-number cơ bản", "String trong CSV parsing"]}, {"title": "3.5 std::string_view", "children": ["View không sở hữu dữ liệu", "Tránh copy string", "Lifetime của dữ liệu gốc", "Không trả string_view tới string local", "Dùng cho parser/performance-sensitive code"]}, {"title": "3.6 std::span", "children": ["View không sở hữu mảng/vector", "Truyền dữ liệu tuyến tính vào hàm", "Tránh copy vector", "Biết size kèm dữ liệu", "Hữu ích cho numerical code"]}, {"title": "3.7 Bài tập quant", "children": ["Lưu price series bằng vector<double>", "Tính simple returns từ vector prices", "Tính min/max price", "Tính rolling window đơn giản", "Viết test cho vector rỗng", "Viết test cho dữ liệu một phần tử"]}]}, {"title": "4. Clean code và function design", "goal": "Xây thói quen viết C++ dễ đọc, dễ test, dễ refactor ngay từ đầu.", "children": [{"title": "4.1 Tên gọi", "children": ["Tên biến rõ nghĩa", "Tên hàm là hành động", "Tên class là khái niệm", "Không viết tắt khó hiểu", "Tên phản ánh domain: price, return, position, order"]}, {"title": "4.2 Hàm nhỏ", "children": ["Một hàm làm một việc", "Input rõ", "Output rõ", "Không trộn nhiều level abstraction", "Không vừa parse vừa calculate vừa print", "Tách helper function khi logic phức tạp"]}, {"title": "4.3 Const correctness cơ bản", "children": ["const variable", "const parameter", "const reference", "const member function nhập môn", "Dùng const để thể hiện ý định", "Dùng const để giảm bug vô ý"]}, {"title": "4.4 Input validation", "children": ["Validate vector không rỗng", "Validate price dương", "Validate initial price khác 0", "Validate dimension khớp nhau", "Validate timestamp có thứ tự", "Không im lặng bỏ qua dữ liệu sai"]}, {"title": "4.5 Tách calculation khỏi I/O", "children": ["Hàm tính toán không đọc file", "Hàm tính toán không in ra console", "Parser trả dữ liệu", "Calculator nhận dữ liệu", "Reporter ghi kết quả", "Thiết kế này giúp test dễ hơn"]}, {"title": "4.6 Refactoring nhập môn", "children": ["Extract function", "Rename variable", "Remove duplication", "Replace magic number bằng constant", "Giữ test pass sau refactor", "Không refactor lớn khi chưa có test"]}]}, {"title": "5. GoogleTest và TDD", "goal": "Biết viết test cho code C++ và dùng TDD cho các hàm quant nhỏ.", "children": [{"title": "5.1 Unit test cơ bản", "children": ["TEST macro", "EXPECT_EQ", "EXPECT_TRUE", "EXPECT_FALSE", "ASSERT_* vs EXPECT_*", "Arrange-Act-Assert", "Tên test mô tả behavior"]}, {"title": "5.2 Numerical test", "children": ["Không so sánh double bằng EXPECT_EQ", "EXPECT_DOUBLE_EQ", "EXPECT_NEAR", "Absolute tolerance", "Relative tolerance tự viết", "Known value test"]}, {"title": "5.3 Exception test", "children": ["EXPECT_THROW", "EXPECT_NO_THROW", "Test invalid input", "Test empty input", "Test bad price", "Test dimension mismatch"]}, {"title": "5.4 Test fixture", "children": ["TEST_F", "SetUp", "TearDown", "Dữ liệu dùng chung", "Không lạm dụng fixture", "Giữ test độc lập"]}, {"title": "5.5 Parameterized test", "children": ["Test theo bảng", "Nhiều input/output", "Boundary cases", "Giảm duplicate test code", "Đặt tên case rõ nghĩa"]}, {"title": "5.6 TDD workflow", "children": ["Red: viết test fail", "Green: code tối thiểu pass", "Refactor: làm sạch", "Không viết quá nhiều code trước test", "Dùng TDD cho hàm quant nhỏ"]}, {"title": "5.7 Integration test nhập môn", "children": ["Test nhiều module chạy cùng nhau", "Test parser + calculator", "Test backtest nhỏ từ dữ liệu mẫu", "Không thay thế unit test", "Dữ liệu test nhỏ và deterministic"]}]}, {"title": "6. Reference, pointer và memory cơ bản", "goal": "Hiểu cách object sống trong bộ nhớ, cách truyền dữ liệu an toàn và các bug C++ nguy hiểm.", "children": [{"title": "6.1 Reference", "children": ["Lvalue reference", "Const reference", "Reference là alias", "Reference không null", "Pass by reference", "Return by reference", "Dangling reference"]}, {"title": "6.2 Pointer", "children": ["Địa chỉ bộ nhớ", "Toán tử &", "Toán tử *", "nullptr", "Dereference", "Pointer to object", "Pointer to array", "Pointer arithmetic cơ bản"]}, {"title": "6.3 Stack và heap", "children": ["Stack allocation", "Heap allocation", "Automatic storage duration", "Dynamic storage duration", "Object lifetime", "Scope", "Chi phí allocation"]}, {"title": "6.4 Dangling bug", "children": ["Dangling pointer", "Dangling reference", "Use-after-free", "Return pointer/reference tới local variable", "Iterator invalidation", "Cách sanitizer giúp phát hiện"]}, {"title": "6.5 Function parameter design", "children": ["Pass small type by value", "Pass large object by const reference", "Pass non-const reference khi cần mutate", "Pointer cho optional/non-owning access", "std::span cho dữ liệu tuyến tính", "Không copy vector lớn vô ý"]}, {"title": "6.6 Quant application", "children": ["Truyền vector prices bằng const reference/span", "Cập nhật portfolio bằng reference", "Không trả reference tới local time series", "Hiểu lifetime của market data buffer", "Tránh copy matrix lớn"]}]}, {"title": "7. OOP trong C++", "goal": "Thiết kế object giữ invariant tốt, dùng OOP vừa đủ cho domain quant.", "children": [{"title": "7.1 struct vs class", "children": ["struct public mặc định", "class private mặc định", "Dùng struct cho data object đơn giản", "Dùng class khi cần invariant", "Không biến mọi thứ thành class"]}, {"title": "7.2 Constructor", "children": ["Default constructor", "Parameterized constructor", "Member initializer list", "explicit constructor", "Validate invariant trong constructor", "Không để object ở trạng thái nửa hợp lệ"]}, {"title": "7.3 Destructor", "children": ["Destructor được gọi khi object chết", "Destructor và RAII", "Không throw từ destructor", "Virtual destructor khi dùng polymorphism", "Rule of Zero mindset"]}, {"title": "7.4 Encapsulation", "children": ["Private data", "Public behavior", "Getter có kiểm soát", "Tránh setter bừa bãi", "Không expose mutable state", "Giữ invariant"]}, {"title": "7.5 Member function", "children": ["const member function", "static member function", "Method naming", "Method không làm quá nhiều việc", "Operator overload vừa đủ", "Test behavior qua public interface"]}, {"title": "7.6 Inheritance", "children": ["Base class", "Derived class", "Public inheritance", "is-a relationship", "Không kế thừa chỉ để reuse code", "Tránh inheritance hierarchy sâu"]}, {"title": "7.7 Polymorphism", "children": ["virtual function", "override", "Abstract class", "Interface pattern", "Dynamic dispatch", "Chi phí virtual call trong hot path"]}, {"title": "7.8 Composition over inheritance", "children": ["Object chứa object", "Giảm coupling", "Dễ test hơn", "Dễ thay đổi implementation", "Phù hợp cho Strategy/Backtest component"]}, {"title": "7.9 Quant domain object", "children": ["PriceBar", "Trade", "Order", "Position", "Portfolio", "Strategy", "PricingEngine", "RiskModel"]}]}, {"title": "8. Quản lý bộ nhớ hiện đại", "goal": "Viết C++ không leak, rõ ownership, tận dụng RAII và move semantics.", "children": [{"title": "8.1 RAII", "children": ["Resource Acquisition Is Initialization", "Constructor lấy tài nguyên", "Destructor trả tài nguyên", "File stream tự đóng file", "Lock guard tự unlock", "RAII là trái tim của C++"]}, {"title": "8.2 Smart pointer", "children": ["std::unique_ptr", "std::shared_ptr", "std::weak_ptr", "std::make_unique", "std::make_shared", "Ownership rõ ràng", "Tránh shared_ptr nếu không cần shared ownership"]}, {"title": "8.3 Copy semantics", "children": ["Copy constructor", "Copy assignment", "Deep copy vs shallow copy", "Copy cost", "Copy vector lớn", "Khi nào copy là ổn"]}, {"title": "8.4 Move semantics", "children": ["Lvalue vs rvalue", "Rvalue reference", "Move constructor", "Move assignment", "std::move", "Moved-from object", "Return Value Optimization"]}, {"title": "8.5 Rule of Zero/Five", "children": ["Rule of Zero", "Rule of Five", "Destructor", "Copy constructor", "Copy assignment", "Move constructor", "Move assignment", "Ưu tiên để STL quản lý tài nguyên"]}, {"title": "8.6 Allocator nhập môn", "children": ["Allocator là gì", "Allocation cost", "Custom allocator khi nào cần", "Memory pool nhập môn", "Object pool nhập môn", "Không học sâu quá sớm"]}, {"title": "8.7 Sanitizer", "children": ["AddressSanitizer", "LeakSanitizer", "UndefinedBehaviorSanitizer", "ThreadSanitizer nhập môn", "Chạy sanitizer trong test", "Không bỏ qua undefined behavior"]}]}, {"title": "9. STL algorithms và container nâng cao", "goal": "Dùng STL đúng container, đúng algorithm, viết code ngắn, sạch và hiệu quả.", "children": [{"title": "9.1 Container selection", "children": ["Khi nào dùng vector", "Khi nào dùng array", "Khi nào dùng deque", "Khi nào dùng map", "Khi nào dùng unordered_map", "Khi nào dùng priority_queue", "Vì sao std::list hiếm khi là lựa chọn tốt"]}, {"title": "9.2 Associative containers", "children": ["std::map", "std::unordered_map", "std::set", "std::unordered_set", "Key/value", "Hash function", "Ordered vs unordered trade-off"]}, {"title": "9.3 Iterator", "children": ["begin/end", "const_iterator", "Iterator category nhập môn", "Iterator invalidation", "Range-based for", "Dùng iterator với algorithm"]}, {"title": "9.4 Algorithms", "children": ["std::sort", "std::stable_sort", "std::find", "std::accumulate", "std::transform", "std::copy_if", "std::lower_bound", "std::max_element", "std::min_element"]}, {"title": "9.5 Lambda", "children": ["Lambda syntax", "Capture by value", "Capture by reference", "Predicate", "Comparator", "Không giấu logic quá dài trong lambda"]}, {"title": "9.6 Utility types", "children": ["std::optional", "std::variant", "std::pair", "std::tuple", "std::any nhập môn", "std::expected nếu môi trường hỗ trợ"]}, {"title": "9.7 Quant application", "children": ["Sort trades theo timestamp", "Lookup symbol bằng unordered_map", "Order book level bằng map", "Top event bằng priority_queue", "Filter invalid prices", "Aggregate PnL theo symbol"]}]}, {"title": "10. File I/O, dữ liệu và config", "goal": "Đọc/ghi dữ liệu tài chính, parser có test, config rõ ràng.", "children": [{"title": "10.1 File stream cơ bản", "children": ["std::ifstream", "std::ofstream", "std::fstream", "Mở file", "Kiểm tra file mở thành công", "RAII tự đóng file", "Xử lý lỗi file không tồn tại"]}, {"title": "10.2 Đọc file text", "children": ["std::getline", "Đọc từng dòng", "Bỏ qua dòng rỗng", "Trim whitespace nhập môn", "Parse từng dòng", "Báo lỗi dòng sai format"]}, {"title": "10.3 Ghi file text", "children": ["Ghi report", "Ghi trade log", "Ghi equity curve", "Format output", "Kiểm tra trạng thái stream", "Không trộn calculation với writing"]}, {"title": "10.4 CSV parsing", "children": ["Header", "Delimiter", "Split line", "Parse double", "Parse integer", "Parse timestamp", "Missing field", "Invalid field", "Test parser bằng dữ liệu nhỏ"]}, {"title": "10.5 std::filesystem", "children": ["std::filesystem::path", "exists", "is_regular_file", "create_directory", "directory_iterator", "file_size", "Path portability"]}, {"title": "10.6 Config", "children": ["JSON", "YAML", "TOML", "Default value", "Validate config", "Không hard-code tham số strategy", "Tách config khỏi code"]}, {"title": "10.7 Quant data tasks", "children": ["Load OHLCV CSV", "Load tick data nhỏ", "Validate timestamp order", "Detect duplicate rows", "Write backtest metrics", "Write generated signals"]}]}, {"title": "11. Template và generic programming", "goal": "Viết generic code vừa đủ, tránh over-engineering, phục vụ numerical/quant library.", "children": [{"title": "11.1 Function template", "children": ["template <typename T>", "Type deduction", "Generic min/max", "Generic mean", "Explicit template argument", "Khi nào không nên dùng template"]}, {"title": "11.2 Class template", "children": ["Generic class", "TimeSeries<T>", "Matrix<T>", "Template member function", "Separation header/implementation issue", "Test template với nhiều type"]}, {"title": "11.3 Specialization", "children": ["Full specialization", "Partial specialization", "Trait-like pattern", "Xử lý type đặc biệt", "Không lạm dụng specialization"]}, {"title": "11.4 Non-type template parameter", "children": ["Compile-time size", "Fixed-size matrix", "Static dimension", "std::array<T, N>", "Ứng dụng trong math nhỏ"]}, {"title": "11.5 constexpr", "children": ["Constant expression", "constexpr variable", "constexpr function", "Compile-time calculation", "Khi nào constexpr giúp code rõ hơn"]}, {"title": "11.6 Concepts C++20", "children": ["Constraint cho template", "std::integral", "std::floating_point", "Requires clause", "Error message dễ hiểu hơn", "Generic numerical code an toàn hơn"]}, {"title": "11.7 Template pitfalls", "children": ["Error message dài", "Compile time tăng", "Binary bloat", "Code khó đọc", "Over-engineering", "Không dùng template chỉ để khoe kỹ thuật"]}]}, {"title": "12. Numerical computing cho quant", "goal": "Làm chủ số học, thống kê, mô phỏng và linear algebra ở mức cần cho quant dev.", "children": [{"title": "12.1 Floating-point", "children": ["double", "IEEE 754 nhập môn", "Precision", "Rounding error", "NaN", "Infinity", "Machine epsilon", "Không so sánh double bằng =="]}, {"title": "12.2 Numerical stability", "children": ["Cancellation error", "Overflow", "Underflow", "Stable summation", "Kahan summation", "Online mean", "Online variance"]}, {"title": "12.3 Statistics", "children": ["Mean", "Variance", "Standard deviation", "Covariance", "Correlation", "Skewness nhập môn", "Kurtosis nhập môn"]}, {"title": "12.4 Time series", "children": ["Simple return", "Log return", "Rolling mean", "Rolling volatility", "Drawdown", "Max drawdown", "Annualization", "Lag và look-ahead bias"]}, {"title": "12.5 Random number", "children": ["std::mt19937", "Seed", "Uniform distribution", "Normal distribution", "Reproducibility", "Random stream cho Monte Carlo", "Không dùng rand() cho code nghiêm túc"]}, {"title": "12.6 Monte Carlo", "children": ["Simulate paths", "Discounting", "Estimate expectation", "Standard error", "Confidence interval nhập môn", "Reproducible tests", "Benchmark simulation"]}, {"title": "12.7 Linear algebra", "children": ["Vector", "Matrix", "Dot product", "Norm", "Matrix multiplication", "Covariance matrix", "Eigen library", "Dimension validation"]}, {"title": "12.8 Numerical tests", "children": ["Known values", "Tolerance", "Property test đơn giản", "Monotonicity", "Put-call parity", "Regression test"]}]}, {"title": "13. Quant domain", "goal": "Biến kiến thức C++ và numerical thành các thành phần quant thực tế.", "children": [{"title": "13.1 Market data", "children": ["Tick data", "OHLCV", "Bid", "Ask", "Spread", "Mid price", "Timestamp", "Missing data", "Duplicate data", "Out-of-order data"]}, {"title": "13.2 Return và signal", "children": ["Simple return", "Log return", "Momentum", "Moving average", "Z-score", "Volatility signal", "Signal lag", "Avoid look-ahead bias"]}, {"title": "13.3 Portfolio và PnL", "children": ["Position", "Cash", "Market value", "Realized PnL", "Unrealized PnL", "Exposure", "Leverage", "Portfolio aggregation"]}, {"title": "13.4 Backtesting", "children": ["Event-driven backtest", "Strategy interface", "Order generation", "Position update", "Transaction cost", "Slippage", "Performance metrics", "Integration test"]}, {"title": "13.5 Option pricing", "children": ["Payoff", "European call", "European put", "Discounting", "Black-Scholes", "Greeks", "Monte Carlo pricer", "Put-call parity"]}, {"title": "13.6 Risk", "children": ["Volatility", "VaR", "Expected Shortfall", "Stress scenario", "Drawdown", "Portfolio exposure", "Risk limit", "Pre-trade risk check"]}, {"title": "13.7 Order book", "children": ["Bid side", "Ask side", "Price level", "Quantity", "Best bid", "Best ask", "Spread", "Limit order", "Market order", "Cancel order", "Matching logic đơn giản"]}]}, {"title": "14. Performance engineering", "goal": "Biết đo, phân tích và tối ưu C++ dựa trên dữ liệu thật.", "children": [{"title": "14.1 Tư duy performance", "children": ["Correct first", "Measure second", "Optimize third", "Không tối ưu bằng cảm giác", "So sánh với baseline", "Ghi lại kết quả benchmark"]}, {"title": "14.2 Benchmark", "children": ["Google Benchmark", "Release build", "Warm-up", "Avoid dead-code elimination", "Benchmark fixture", "Microbenchmark pitfalls"]}, {"title": "14.3 Profiling", "children": ["perf", "callgrind", "flame graph", "CPU hotspot", "Allocation hotspot", "Cache miss", "Đọc profiler output"]}, {"title": "14.4 Cache locality", "children": ["Contiguous memory", "Vector vs list", "Struct of arrays", "Array of structs", "False sharing nhập môn", "Data-oriented design"]}, {"title": "14.5 Allocation", "children": ["Heap allocation cost", "reserve", "Preallocation", "Object pool", "Memory pool nhập môn", "Không cấp phát trong hot path"]}, {"title": "14.6 Hot path", "children": ["Fast path/slow path", "Không logging nặng", "Không exception nếu latency-sensitive", "Predictable branch", "Precompute", "Batch processing"]}, {"title": "14.7 Low-latency nhập môn", "children": ["Latency", "Throughput", "Tail latency", "Jitter", "Mechanical sympathy", "Không học lock-free quá sớm"]}]}, {"title": "15. Đa luồng và concurrency", "goal": "Viết concurrent code an toàn, test được, phục vụ simulation/pipeline/trading system.", "children": [{"title": "15.1 Khái niệm nền", "children": ["Process", "Thread", "Concurrency", "Parallelism", "Shared state", "Race condition", "Data race", "Deadlock"]}, {"title": "15.2 std::thread", "children": ["Tạo thread", "join", "detach nguy hiểm", "Truyền tham số vào thread", "Thread lifetime", "Exception trong thread"]}, {"title": "15.3 Mutex và lock", "children": ["std::mutex", "std::lock_guard", "std::unique_lock", "std::scoped_lock", "Lock granularity", "Deadlock prevention", "RAII lock"]}, {"title": "15.4 condition_variable", "children": ["Wait/notify", "Predicate", "Spurious wakeup", "Producer-consumer", "Blocking queue", "Clean shutdown"]}, {"title": "15.5 Atomic", "children": ["std::atomic", "Atomic counter", "compare_exchange", "Memory ordering nhập môn", "Không dùng atomic nếu chưa hiểu", "Thread-safe flag"]}, {"title": "15.6 Future/async", "children": ["std::future", "std::promise", "std::async", "Task result", "Exception propagation", "Parallel calculation"]}, {"title": "15.7 Testing concurrent code", "children": ["Tách logic khỏi thread", "Stress test", "ThreadSanitizer", "Deterministic core logic", "Tránh sleep-based test", "Test shutdown behavior"]}, {"title": "15.8 Quant application", "children": ["Parallel Monte Carlo", "Multi-symbol backtest", "Market data pipeline", "Signal calculation song song", "Risk calculation song song", "Order event queue"]}]}, {"title": "16. Build system, tooling và production C++", "goal": "Đưa project C++ từ code học tập lên mức gần production: build sạch, test tự động, logging, CI.", "children": [{"title": "16.1 CMake nâng cao", "children": ["Target-based CMake", "Interface library", "Install target", "CTest", "Build options", "Debug/Release configuration", "Export compile_commands.json"]}, {"title": "16.2 Dependency management", "children": ["FetchContent", "vcpkg", "Conan", "Header-only library", "Static library", "Dynamic library", "Version pinning"]}, {"title": "16.3 Static analysis", "children": ["clang-tidy", "cppcheck", "Include hygiene", "modernize checks", "performance checks", "readability checks", "Không blindly fix mọi warning"]}, {"title": "16.4 Sanitizer pipeline", "children": ["ASan job", "UBSan job", "TSan job", "Leak check", "Run sanitizer with tests", "Không bỏ qua sanitizer failure"]}, {"title": "16.5 CI", "children": ["Build job", "Unit test job", "Format check", "Static analysis job", "Sanitizer job", "Optional benchmark job", "Status badge"]}, {"title": "16.6 Logging", "children": ["Log level", "Debug/info/warn/error", "Structured logging", "spdlog nhập môn", "Không log nặng trong hot path", "Log enough for diagnosis"]}, {"title": "16.7 Error policy", "children": ["Exception policy", "Error code policy", "std::optional for missing value", "std::expected nếu có", "Fail fast", "Không nuốt lỗi âm thầm"]}, {"title": "16.8 Documentation và packaging", "children": ["README", "Build instruction", "Usage example", "Design note", "Benchmark result", "Known limitations", "Release artifact nhập môn"]}, {"title": "16.9 Code review standard", "children": ["Correctness", "Simplicity", "Test coverage", "Edge cases", "Ownership clarity", "Const correctness", "Performance evidence", "Maintainability"]}]}, {"title": "17. Project portfolio", "goal": "Tạo bằng chứng năng lực thật qua các project C++ quant có test, benchmark, README.", "children": [{"title": "17.1 Quant Math Core", "children": ["simple return", "log return", "mean", "variance", "volatility", "covariance", "correlation", "Sharpe ratio", "drawdown", "GoogleTest đầy đủ", "README rõ"]}, {"title": "17.2 Market Data Library", "children": ["CSV loader", "OHLCV model", "Tick model", "Data validation", "Missing data handling", "Duplicate timestamp detection", "Out-of-order timestamp detection", "Parser tests"]}, {"title": "17.3 Mini Backtester", "children": ["Strategy interface", "Moving average crossover", "Position tracking", "Cash accounting", "Transaction cost", "Portfolio value", "PnL", "Sharpe", "Max drawdown", "Integration tests"]}, {"title": "17.4 Option Pricing Library", "children": ["Payoff", "European call", "European put", "Black-Scholes", "Greeks", "Monte Carlo pricing", "Put-call parity test", "Numerical tolerance tests", "Benchmark Monte Carlo"]}, {"title": "17.5 Order Book Simulator", "children": ["Limit order", "Market order", "Cancel order", "Price level", "Best bid", "Best ask", "Spread", "Matching logic", "Performance benchmark", "Edge case tests"]}, {"title": "17.6 Performance Lab", "children": ["Benchmark vector vs list", "Benchmark map vs unordered_map", "Benchmark rolling mean versions", "Allocation profiling", "Cache locality experiment", "Sanitizer demo", "Benchmark report"]}, {"title": "17.7 Mini Trading System", "children": ["Market data simulator", "Signal engine", "Risk checker", "Order manager", "Execution simulator", "Event queue", "Logging", "Config", "Tests", "Documentation"]}]}];
+const STORAGE_KEY = "cpp_quant_roadmap_checklist_v1";
+
+function slugify(text) {
+  return text.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+let state = loadState();
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function highlight(text, query) {
+  const safe = escapeHtml(text);
+  if (!query) return safe;
+  const q = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return safe.replace(new RegExp(q, "ig"), match => `<mark>${match}</mark>`);
+}
+
+function countLeaves(nodes) {
+  let count = 0;
+  for (const node of nodes) {
+    if (typeof node === "string") count++;
+    else count += countLeaves(node.children || []);
+  }
+  return count;
+}
+
+function renderNodes(nodes, parentPath = "", query = "") {
+  const frag = document.createDocumentFragment();
+
+  for (const node of nodes) {
+    if (typeof node === "string") {
+      const id = slugify(parentPath + "-" + node);
+      const li = document.createElement("li");
+      li.className = "leaf";
+      li.dataset.text = node.toLowerCase();
+      li.dataset.id = id;
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!state[id];
+      cb.addEventListener("change", () => {
+        state[id] = cb.checked;
+        saveState(state);
+        updateStats();
+      });
+
+      const span = document.createElement("span");
+      span.className = "item-text";
+      span.innerHTML = highlight(node, query);
+
+      li.appendChild(cb);
+      li.appendChild(span);
+      frag.appendChild(li);
+    } else {
+      const detail = document.createElement("details");
+      detail.open = parentPath === "";
+      detail.className = "branch";
+      const branchText = [node.title, node.goal || "", ...(node.children || []).map(c => typeof c === "string" ? c : c.title)].join(" ").toLowerCase();
+      detail.dataset.text = branchText;
+
+      const summary = document.createElement("summary");
+      const title = document.createElement("span");
+      title.className = "module-title";
+      title.innerHTML = highlight(node.title, query);
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = `${countLeaves(node.children || [])} mục`;
+
+      summary.appendChild(title);
+      summary.appendChild(tag);
+      detail.appendChild(summary);
+
+      if (node.goal) {
+        const goal = document.createElement("p");
+        goal.className = "goal";
+        goal.innerHTML = highlight(node.goal, query);
+        detail.appendChild(goal);
+      }
+
+      const childContainer = document.createElement("div");
+      if ((node.children || []).some(c => typeof c === "string")) {
+        const ul = document.createElement("ul");
+        ul.appendChild(renderNodes(node.children || [], parentPath + "-" + node.title, query));
+        childContainer.appendChild(ul);
+      } else {
+        childContainer.appendChild(renderNodes(node.children || [], parentPath + "-" + node.title, query));
+      }
+      detail.appendChild(childContainer);
+      frag.appendChild(detail);
+    }
+  }
+  return frag;
+}
+
+function render(query = "") {
+  const tree = document.getElementById("tree");
+  tree.innerHTML = "";
+  tree.appendChild(renderNodes(roadmap, "", query));
+  applySearch(query);
+  updateStats();
+}
+
+function normalize(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function applySearch(query) {
+  const q = normalize(query.trim());
+  const branches = [...document.querySelectorAll("details.branch")];
+  const leaves = [...document.querySelectorAll("li.leaf")];
+
+  if (!q) {
+    branches.forEach(b => b.classList.remove("hidden"));
+    leaves.forEach(l => l.classList.remove("hidden"));
+    return;
+  }
+
+  leaves.forEach(l => {
+    const match = normalize(l.dataset.text).includes(q);
+    l.classList.toggle("hidden", !match);
+  });
+
+  branches.reverse().forEach(b => {
+    const ownMatch = normalize(b.dataset.text || "").includes(q);
+    const hasVisibleLeaf = [...b.querySelectorAll("li.leaf")].some(l => !l.classList.contains("hidden"));
+    const hasVisibleBranch = [...b.querySelectorAll("details.branch")].some(d => d !== b && !d.classList.contains("hidden"));
+    const visible = ownMatch || hasVisibleLeaf || hasVisibleBranch;
+    b.classList.toggle("hidden", !visible);
+    if (visible) b.open = true;
+  });
+}
+
+function updateStats() {
+  const leaves = [...document.querySelectorAll("li.leaf")];
+  const total = leaves.length;
+  const done = leaves.filter(l => l.querySelector("input").checked).length;
+  const visible = leaves.filter(l => !l.classList.contains("hidden")).length;
+  const pct = total ? Math.round(done * 100 / total) : 0;
+
+  document.getElementById("totalCount").textContent = total;
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("percentDone").textContent = pct + "%";
+  document.getElementById("visibleCount").textContent = visible;
+  document.getElementById("progressBar").style.width = pct + "%";
+}
+
+document.getElementById("search").addEventListener("input", e => render(e.target.value));
+
+document.getElementById("expandAll").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach(d => d.open = true);
+});
+
+document.getElementById("collapseAll").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach(d => d.open = false);
+  document.querySelectorAll("#tree > details").forEach(d => d.open = true);
+});
+
+document.getElementById("checkVisible").addEventListener("click", () => {
+  document.querySelectorAll("li.leaf:not(.hidden)").forEach(li => {
+    const cb = li.querySelector("input");
+    cb.checked = true;
+    state[li.dataset.id] = true;
+  });
+  saveState(state);
+  updateStats();
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  const ok = confirm("Bạn muốn xóa toàn bộ trạng thái checklist?");
+  if (!ok) return;
+  state = {};
+  saveState(state);
+  render(document.getElementById("search").value);
+});
+
+render();
+</script>
+
+<script>
+(function(){
+  const UI = {
+    vi: {
+      subtitle: "Cây kỹ năng từ nền tảng đến nâng cao: C++, clean code, GoogleTest, numerical computing, performance, concurrency và quant projects.",
+      search: "Tìm kiếm: pointer, CMake, Monte Carlo, order book, GoogleTest...",
+      expand: "Mở tất cả", collapse: "Thu gọn", checkVisible: "Tick mục đang thấy", reset: "Reset",
+      total: "Tổng checklist", done: "Đã hoàn thành", progress: "Tiến độ", visible: "Đang hiển thị",
+      note: "Mẹo: trạng thái checklist được lưu trong trình duyệt của bạn bằng localStorage. Bạn có thể tìm kiếm theo tiếng Việt hoặc thuật ngữ chuyên môn như RAII, span, Monte Carlo, ThreadSanitizer.",
+      footer: "Designed for learning C++ toward Quant Dev."
+    },
+    zh: {
+      subtitle: "从基础到高级的技能树：C++、clean code、GoogleTest、数值计算、性能、并发和量化项目。",
+      search: "搜索：pointer, CMake, Monte Carlo, order book, GoogleTest...",
+      expand: "全部展开", collapse: "全部折叠", checkVisible: "勾选当前可见", reset: "重置",
+      total: "清单总数", done: "已完成", progress: "进度", visible: "当前显示",
+      note: "提示：清单状态会通过 localStorage 保存在浏览器中。你可以用越南语或专业术语搜索，如 RAII、span、Monte Carlo、ThreadSanitizer。",
+      footer: "为面向量化开发的 C++ 学习而设计。"
+    }
+  };
+  const langKey = "cpp_quant_checklist_ui_lang_v2";
+  const themeKey = "cpp_quant_checklist_theme_v2";
+  function qs(s){ return document.querySelector(s); }
+  function qsa(s){ return Array.from(document.querySelectorAll(s)); }
+  function applyTheme(t){
+    const dark = t === "dark";
+    document.body.classList.toggle("dark", dark);
+    localStorage.setItem(themeKey, dark ? "dark" : "light");
+  }
+  function applyLang(l){
+    localStorage.setItem(langKey, l);
+    const ui = UI[l] || UI.vi;
+    const sel = qs("#languageSelect"); if(sel) sel.value = l;
+    const sub = qs(".subtitle"); if(sub) sub.textContent = ui.subtitle;
+    const search = qs("#search"); if(search) search.placeholder = ui.search;
+    const expand = qs("#expandAll"); if(expand) expand.textContent = ui.expand;
+    const collapse = qs("#collapseAll"); if(collapse) collapse.textContent = ui.collapse;
+    const checkVisible = qs("#checkVisible"); if(checkVisible) checkVisible.textContent = ui.checkVisible;
+    const reset = qs("#reset"); if(reset) reset.textContent = ui.reset;
+    const labels = qsa(".stat .label");
+    if(labels[0]) labels[0].textContent = ui.total;
+    if(labels[1]) labels[1].textContent = ui.done;
+    if(labels[2]) labels[2].textContent = ui.progress;
+    if(labels[3]) labels[3].textContent = ui.visible;
+    const note = qs(".note"); if(note) note.textContent = ui.note;
+    const footer = qs(".footer"); if(footer) footer.textContent = ui.footer;
+  }
+  const themeBtn = qs("#themeToggle");
+  if(themeBtn){ themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark")); }
+  const langSel = qs("#languageSelect");
+  if(langSel){ langSel.addEventListener("change", e => applyLang(e.target.value)); }
+  applyTheme(localStorage.getItem(themeKey) || "light");
+  applyLang(localStorage.getItem(langKey) || "vi");
+})();
+</script>
+
+
+<script>
+(function(){
+  const EXACT = {"Giai đoạn": "阶段", "Tư duy nền tảng của quant dev": "量化开发基础思维", "Python project foundation": "Python 项目基础", "Core Python để viết code đáng tin cậy": "用于编写可靠代码的 Python 核心", "Project thật, test thật, tool thật": "真实项目、真实测试、真实工具", "Data & numerical computing cho quant": "量化数据与数值计算", "Hiệu năng, hệ thống và production": "性能、系统与生产化", "Dự án tổng hợp": "综合项目", "Môi trường, file Python, import và cấu trúc dự án": "环境、Python 文件、import 与项目结构", "Cú pháp Python cốt lõi": "Python 核心语法", "Hàm sạch và TDD cơ bản": "干净函数与基础 TDD", "Cấu trúc dữ liệu Python": "Python 数据结构", "Xử lý lỗi và defensive programming": "错误处理与防御式编程", "Hàm nâng cao, iterator và generator": "高级函数、迭代器与生成器", "OOP Python vừa đủ": "适度 Python OOP", "Type hint nghiêm túc": "严肃 type hint", "File, config và logging": "文件、配置与日志", "Pytest và TDD nâng cao": "高级 Pytest 与 TDD", "Thư viện chuẩn quan trọng": "重要标准库", "Package, CLI và kiến trúc project nhỏ": "包、CLI 与小型项目架构", "NumPy cho tính toán hiệu năng cao": "用于高性能计算的 NumPy", "pandas cho dữ liệu bảng và chuỗi thời gian": "用于表格数据和时间序列的 pandas", "Polars và Arrow": "Polars 与 Arrow", "Profiling và tối ưu hiệu năng": "Profiling 与性能优化", "Async, thread và process": "Async、线程与进程", "API, database và cache": "API、数据库与缓存", "Production Python tối thiểu": "最小 Production Python", "Mini Quant Toolkit": "Mini Quant Toolkit", "Tư duy nền tảng": "基础思维", "Môi trường, compiler và project nhập môn": "环境、编译器与入门项目", "C++ căn bản": "C++ 基础", "Mảng, chuỗi và container tuyến tính": "数组、字符串与线性容器", "Clean code và function design": "Clean code 与函数设计", "GoogleTest và TDD": "GoogleTest 与 TDD", "Reference, pointer và memory cơ bản": "引用、指针与基础内存", "OOP trong C++": "C++ 中的 OOP", "Quản lý bộ nhớ hiện đại": "现代内存管理", "STL algorithms và container nâng cao": "STL 算法与高级容器", "File I/O, dữ liệu và config": "文件 I/O、数据与配置", "Template và generic programming": "模板与泛型编程", "Numerical computing cho quant": "量化数值计算", "Quant domain": "量化领域", "Performance engineering": "性能工程", "Đa luồng và concurrency": "多线程与并发", "Build system, tooling và production C++": "构建系统、工具与 Production C++", "Project portfolio": "项目作品集", "Tư duy đúng đắn": "正确思维", "Tư duy clean code": "Clean code 思维", "Tư duy quant dev": "量化开发思维", "Cài đặt môi trường": "环境安装", "Command line vừa đủ": "够用的命令行", "Cấu trúc dự án chuẩn": "标准项目结构", "Công cụ viết code sạch mức nhập môn": "入门级 clean code 工具", "Git vừa đủ dùng": "够用的 Git", "Biến, object và assignment": "变量、对象与赋值", "Kiểu dữ liệu cơ bản": "基础数据类型", "Toán tử": "运算符", "Điều kiện": "条件语句", "Vòng lặp": "循环", "Chuỗi cơ bản": "字符串基础", "Thói quen code sạch từ đầu": "从一开始养成 clean code 习惯", "Hàm cơ bản": "函数基础", "Thiết kế hàm sạch": "干净函数设计", "Type hint cơ bản cho hàm": "函数基础 type hint", "Pytest cơ bản": "Pytest 基础", "Quy trình TDD": "TDD 流程", "Hàm quant nhỏ": "小型量化函数"};
+  const GLOSSARY = {"correctness trước performance": "正确性优先于性能", "test là bằng chứng": "测试是证据", "code chạy được chưa chắc code đúng": "代码能运行不代表代码正确", "dữ liệu tài chính luôn có lỗi": "金融数据总会有错误", "kết quả phải tái lập được": "结果必须可复现", "không tối ưu khi chưa đo": "未测量前不要优化", "không tin backtest nếu chưa kiểm chứng pipeline": "未验证 pipeline 前不要相信回测", "code dễ đọc hơn code “thông minh”": "可读代码优于“聪明”代码", "code dễ đọc hơn code": "可读代码优于代码", "hàm nhỏ": "小函数", "tên rõ nghĩa": "命名清晰", "ít side effect": "少副作用", "tách logic khỏi I/O": "将逻辑与 I/O 分离", "tránh global state": "避免全局状态", "code phải review được": "代码必须可 review", "hiểu dữ liệu trước khi tính toán": "计算前先理解数据", "kiểm tra edge case": "检查边界情况", "kiểm tra sai số số thực": "检查浮点误差", "kiểm tra missing data": "检查缺失数据", "kiểm tra look-ahead bias": "检查未来函数偏差", "kiểm tra transaction cost": "检查交易成本", "kiểm tra giả định của mô hình": "检查模型假设", "kiểm tra version Python": "检查 Python 版本", "nhiều Python trên một máy": "一台机器上多个 Python", "interpreter là gì": "什么是解释器", "tạo môi trường ảo": "创建虚拟环境", "kích hoạt môi trường ảo": "激活虚拟环境", "khóa phiên bản thư viện": "锁定库版本", "terminal là gì": "什么是 terminal", "shell là gì": "什么是 shell", "project root": "项目根目录", "đường dẫn tương đối": "相对路径", "đường dẫn tuyệt đối": "绝对路径", "chạy lệnh đúng thư mục": "在正确目录运行命令", "lỗi do đứng sai thư mục": "因目录错误导致的错误", "file .py là gì": "什么是 .py 文件", "Python chạy file như thế nào": "Python 如何运行文件", "module là gì": "什么是模块", "package là gì": "什么是包", "thư mục package": "包目录", "import nhiều name": "导入多个名称", "import alias": "导入别名", "vì sao không import từ src": "为什么不从 src 导入", "chạy file trực tiếp": "直接运行文件", "chạy module bằng python -m": "用 python -m 运行模块", "lỗi import do đặt tên file trùng thư viện": "因文件名与库重名导致 import 错误", "lỗi ModuleNotFoundError": "ModuleNotFoundError 错误", "src layout": "src 布局", "thư mục package trong src/": "src/ 中的包目录", "thư mục tests/": "tests/ 目录", "quy ước đặt tên project": "项目命名约定", "quy ước đặt tên package": "包命名约定", "project name vs package name": "项目名 vs 包名", "file nên commit": "应该提交的文件", "file không nên commit": "不应提交的文件", "chạy format": "运行格式化", "chạy lint": "运行 lint", "chạy test": "运行测试", "đọc lỗi cơ bản từ tool": "阅读工具的基础错误信息", "commit message rõ nghĩa": "清晰的 commit message", "không commit": "不要提交", "nên commit": "应该提交", "revert lỗi đơn giản": "简单回滚错误", "biến": "变量", "kiểu dữ liệu": "数据类型", "điều kiện": "条件", "vòng lặp": "循环", "chuỗi": "字符串", "hàm": "函数", "tham số": "参数", "giá trị trả về": "返回值", "kiểm thử": "测试", "xử lý lỗi": "错误处理", "ngoại lệ": "异常", "dữ liệu": "数据", "cấu hình": "配置", "ghi log": "日志记录", "đọc file": "读取文件", "ghi file": "写入文件", "thư viện chuẩn": "标准库", "dự án": "项目", "hiệu năng": "性能", "tối ưu": "优化", "đồng thời": "并发", "bộ nhớ": "内存", "tham chiếu": "引用", "con trỏ": "指针", "vòng đời": "生命周期", "ngăn xếp": "栈", "heap": "堆", "hàng đợi": "队列", "cây": "树", "đồ thị": "图", "sắp xếp": "排序", "tìm kiếm nhị phân": "二分搜索", "bảng băm": "哈希表", "mảng": "数组", "mảng động": "动态数组", "container tuyến tính": "线性容器", "kiểm tra": "检查", "đọc": "读取", "ghi": "写入", "tạo": "创建", "xóa": "删除", "thêm": "添加", "loại bỏ": "移除", "chạy": "运行", "lỗi": "错误", "cơ bản": "基础", "nâng cao": "高级", "vừa đủ": "够用", "nhập môn": "入门", "nghiêm túc": "严肃", "sạch": "干净", "đúng": "正确", "nhỏ": "小型", "chuẩn": "标准", "quan trọng": "重要", "tổng hợp": "综合", "C++ không phải là Python nhanh hơn": "C++ 不是更快的 Python", "Hiểu chi phí của object, copy, allocation, indirection": "理解 object、copy、allocation、indirection 的成本", "Không học trick trước khi hiểu bản chất": "未理解本质前不要学技巧", "Biết rằng C++ cho phép sai rất nguy hiểm nếu thiếu kỷ luật": "知道 C++ 在缺乏纪律时允许非常危险的错误", "Code phải đúng về toán": "代码必须在数学上正确", "Code phải đúng với dữ liệu bẩn ngoài đời": "代码必须能处理现实中的脏数据", "Một lỗi nhỏ có thể làm sai PnL, risk hoặc order": "一个小错误可能导致 PnL、风险或订单出错", "Tư duy dữ liệu thời gian": "时间数据思维", "timestamp, ordering, missing data": "timestamp、顺序、缺失数据", "Tư duy hệ thống": "系统思维", "reliability, latency, observability": "可靠性、延迟、可观测性", "Không tin code chỉ vì compile được": "不要因为能编译就相信代码", "Không test bằng mắt": "不要用肉眼测试", "Test normal case": "测试正常情况", "Test edge case": "测试边界情况", "Test invalid input": "测试非法输入", "Test numerical tolerance": "测试数值容差", "Đo trước khi tối ưu": "优化前先测量", "Debug build không dùng để đo tốc độ": "Debug build 不能用于测速", "Big-O chưa đủ, cần hiểu memory/cache": "Big-O 不够，还要理解内存/缓存", "Tối ưu phải có benchmark": "优化必须有 benchmark", "Không làm code khó hiểu chỉ để trông có vẻ nhanh": "不要为了看起来快而让代码难懂", "Cài compiler": "安装编译器", "Biết kiểm tra phiên bản compiler": "知道如何检查编译器版本", "Cài IDE/editor": "安装 IDE/editor", "Cài CMake": "安装 CMake", "Cài Git": "安装 Git", "Biết phân biệt Debug build và Release build": "知道区分 Debug build 与 Release build", "Biên dịch một file .cpp thủ công": "手动编译一个 .cpp 文件", "Hiểu compile step": "理解 compile 步骤", "Hiểu link step ở mức nhập môn": "入门理解 link 步骤", "Biết include path là gì": "知道什么是 include path", "Biết library path là gì": "知道什么是 library path", "Biết bật warning cơ bản": "知道开启基础 warning", "Hiểu lỗi compile khác lỗi runtime": "理解编译错误与运行时错误的区别", "Tạo thư mục": "创建目录", "Tách code khỏi main.cpp": "将代码从 main.cpp 分离", "Biết file header .hpp và source .cpp": "了解 header .hpp 与 source .cpp 文件", "Biết viết README tối thiểu": "知道如何写最小 README", "Tạo CMakeLists.txt": "创建 CMakeLists.txt", "Tạo test target cơ bản": "创建基础 test target", "Tạo executable cho tests": "创建测试 executable", "Chạy test": "运行测试", "Chạy test qua CTest": "通过 CTest 运行测试", "Biết test fail nghĩa là gì": "知道测试失败意味着什么", "Tạo .gitignore cho C++": "为 C++ 创建 .gitignore", "Commit nhỏ và có ý nghĩa": "小而有意义的 commit", "Không commit thư mục build/": "不要提交 build/ 目录", "Chương trình C++ đầu tiên": "第一个 C++ 程序", "Khởi tạo biến": "变量初始化", "Điều kiện": "条件语句", "Vòng lặp": "循环", "Namespace": "命名空间", "Header/source": "头文件/源文件", "Tránh off-by-one error": "避免 off-by-one 错误", "Không viết hàm quá dài": "不要写过长函数", "Tránh global namespace pollution": "避免污染全局命名空间", "Declaration vs definition": "声明 vs 定义", "Include guard": "Include guard", "Include đúng thứ cần dùng": "只 include 需要的内容", "Không nhét implementation lớn vào header khi chưa cần": "不必要时不要把大段实现放入 header", "Container quan trọng nhất cho quant data": "量化数据最重要的 container", "Bài tập quant": "量化练习", "Lưu price series bằng vector<double>": "用 vector<double> 存储价格序列", "Tính simple returns từ vector prices": "从价格 vector 计算 simple returns", "Tính min/max price": "计算最小/最大价格", "Tính rolling window đơn giản": "计算简单 rolling window", "Viết test cho vector rỗng": "为空 vector 写测试", "Viết test cho dữ liệu một phần tử": "为单元素数据写测试"};
+  const SELECTORS = ["h1", ".module-title", ".goal", ".item-text", ".tag"];
+  const langKey = "cpp_quant_checklist_ui_lang_v2";
+  function qs(s){return document.querySelector(s);}
+  function qsa(s){return Array.from(document.querySelectorAll(s));}
+  function normalizeModulePrefix(s){
+    return s
+      .replace(/^Module\s+(\d+)\s+—\s+/, "模块 $1 — ")
+      .replace(/^Giai đoạn\s+(\d+)\s+—\s+/, "阶段 $1 — ")
+      .replace(/^G(\d+)$/, "G$1")
+      .replace(/^M(\d+)$/, "M$1");
+  }
+  function translateText(input){
+    if(!input) return input;
+    let s = String(input).trim();
+    if(EXACT[s]) return EXACT[s];
+    let prefix = "";
+    let m = s.match(/^(Module\s+\d+\s+—\s+|Giai đoạn\s+\d+\s+—\s+|\d+\.\d+\s+|\d+\.\s+)/);
+    if(m){ prefix = normalizeModulePrefix(m[1]); s = s.slice(m[1].length); }
+    if(EXACT[s]) return prefix + EXACT[s];
+    let out = s;
+    const entries = Object.entries(GLOSSARY).sort((a,b)=>b[0].length-a[0].length);
+    for(const [vi, zh] of entries){
+      out = out.replaceAll(vi, zh);
+      const cap = vi.charAt(0).toUpperCase() + vi.slice(1);
+      out = out.replaceAll(cap, zh.charAt(0).toUpperCase() + zh.slice(1));
+    }
+    out = out
+      .replaceAll(" là gì", "是什么")
+      .replaceAll(" như thế nào", "如何")
+      .replaceAll("của ", "的")
+      .replaceAll("và", "与")
+      .replaceAll("hoặc", "或")
+      .replaceAll("trong", "在")
+      .replaceAll("cho", "用于")
+      .replaceAll("từ", "从")
+      .replaceAll("bằng", "用")
+      .replaceAll("mức", "级别")
+      .replaceAll("nhánh", "分支")
+      .replaceAll("mục", "项");
+    return prefix + out;
+  }
+  function capture(){
+    qsa(SELECTORS.join(",")).forEach(el=>{
+      if(!el.dataset.viText) el.dataset.viText = el.textContent.trim();
+    });
+  }
+  function applyContentLang(){
+    const l = localStorage.getItem(langKey) || "vi";
+    qsa(SELECTORS.join(",")).forEach(el=>{
+      const vi = el.dataset.viText || el.textContent.trim();
+      el.textContent = l === "zh" ? translateText(vi) : vi;
+    });
+    document.querySelectorAll(".section-count").forEach(el=>{
+      if(!el.dataset.viText) el.dataset.viText = el.textContent.trim();
+      if(l === "zh") {
+        el.textContent = el.dataset.viText.replace("mục", "项").replace("nhánh", "分支");
+      } else {
+        el.textContent = el.dataset.viText;
+      }
+    });
+    document.querySelectorAll(".module-title-wrap p").forEach(el=>{
+      if(!el.dataset.viText) el.dataset.viText = el.textContent.trim();
+      if(l === "zh") {
+        el.textContent = el.dataset.viText.replace("nhánh", "分支").replace("mục", "项");
+      } else {
+        el.textContent = el.dataset.viText;
+      }
+    });
+  }
+  capture();
+  const sel = qs("#languageSelect");
+  if(sel) sel.addEventListener("change", () => setTimeout(applyContentLang, 0));
+  setTimeout(applyContentLang, 0);
+})();
+</script>
+
+</body>
+</html>
